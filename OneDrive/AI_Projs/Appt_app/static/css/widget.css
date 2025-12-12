@@ -1,0 +1,194 @@
+/* 360 Receptionist - Embeddable Widget */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:wght@600&display=swap');
+
+:root {
+  --med-500: #2b8a83;
+  --med-600: #1f7a72;
+  --trust-500: #3b82f6;
+  --calm-100: #eef2ff;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --shadow: 0 20px 50px rgba(24, 58, 77, 0.16);
+}
+
+#rcx-widget {
+  position: fixed;
+  inset: auto 24px 24px auto;
+  z-index: 2147483000;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+.rcx-container {
+  position: relative;
+}
+
+.rcx-fab {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--trust-500), var(--med-600));
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.rcx-fab:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(59, 130, 246, 0.45);
+}
+
+.rcx-fab:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.rcx-fab-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 60%);
+  animation: rcx-pulse 1.8s ease-in-out infinite;
+}
+
+.rcx-fab-icon {
+  position: relative;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.rcx-panel {
+  position: absolute;
+  right: 0;
+  bottom: 80px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(63, 98, 168, 0.08);
+  overflow: hidden;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.rcx-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(31, 122, 114, 0.12));
+  border-bottom: 1px solid rgba(63, 98, 168, 0.12);
+}
+
+.rcx-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rcx-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.35);
+}
+
+.rcx-title {
+  font-family: 'Newsreader', 'DM Sans', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.rcx-subtitle {
+  font-size: 12px;
+  color: #475569;
+}
+
+.rcx-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rcx-action {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(63, 98, 168, 0.16);
+  background: #fff;
+  color: #0f172a;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rcx-action:hover {
+  background: #0f172a;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.rcx-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #f8fafc;
+}
+
+.rcx-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+}
+
+#rcx-widget.rcx-open .rcx-panel {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#rcx-widget.rcx-open .rcx-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobile fullscreen */
+#rcx-widget.rcx-mobile .rcx-panel {
+  width: 100vw;
+  height: 100vh;
+  right: 0;
+  bottom: 0;
+  border-radius: 0;
+}
+
+@keyframes rcx-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+}

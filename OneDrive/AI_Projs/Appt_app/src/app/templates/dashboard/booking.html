@@ -1,0 +1,138 @@
+{% extends "dashboard/base.html" %}
+
+{% block page_title %}New Booking{% endblock %}
+
+{% block page_content %}
+<div class="max-w-3xl mx-auto space-y-6">
+
+    <!-- Progress Steps -->
+    <div class="flex items-center justify-between mb-8">
+        <div class="flex-1 flex items-center">
+            <div class="w-10 h-10 bg-gradient-to-br from-medical-600 to-medical-700 text-white rounded-full flex items-center justify-center font-semibold">
+                1
+            </div>
+            <div class="flex-1 h-1 bg-medical-600 mx-2"></div>
+        </div>
+        <div class="flex-1 flex items-center">
+            <div id="step-2-indicator" class="w-10 h-10 bg-calm-200 text-calm-500 rounded-full flex items-center justify-center font-semibold transition-all">
+                2
+            </div>
+            <div id="step-2-line" class="flex-1 h-1 bg-calm-200 mx-2 transition-all"></div>
+        </div>
+        <div class="flex-1 flex items-center">
+            <div id="step-3-indicator" class="w-10 h-10 bg-calm-200 text-calm-500 rounded-full flex items-center justify-center font-semibold transition-all">
+                3
+            </div>
+            <div id="step-3-line" class="flex-1 h-1 bg-calm-200 mx-2 transition-all"></div>
+        </div>
+        <div class="w-10 h-10 bg-calm-200 text-calm-500 rounded-full flex items-center justify-center font-semibold" id="step-4-indicator">
+            4
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div id="booking-form" class="bg-white rounded-2xl shadow-lg border border-calm-100 p-8">
+
+        <!-- Step 1: Patient Selection -->
+        <div id="step-patient">
+            <h2 class="font-serif text-2xl font-bold text-calm-800 mb-6">Select or Add Patient</h2>
+
+            <!-- Search Existing -->
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-calm-700 mb-2">
+                    Search Existing Patient
+                </label>
+                <input type="text"
+                       name="patient_search"
+                       placeholder="Search by name, phone, or email..."
+                       hx-get="/dashboard/booking/search-patient"
+                       hx-trigger="keyup changed delay:300ms"
+                       hx-target="#patient-results"
+                       class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl
+                              focus:border-medical-500 focus:outline-none transition-colors">
+                <div id="patient-results" class="mt-2 space-y-2"></div>
+            </div>
+
+            <!-- Or Divider -->
+            <div class="flex items-center my-6">
+                <div class="flex-1 border-t border-calm-200"></div>
+                <span class="px-4 text-sm text-calm-500 font-medium">or add new patient</span>
+                <div class="flex-1 border-t border-calm-200"></div>
+            </div>
+
+            <!-- New Patient Form -->
+            <div class="space-y-4">
+                <input type="hidden" name="patient_id" id="patient-id-field" value="">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-calm-700 mb-2">First Name *</label>
+                        <input type="text" name="first_name" id="first-name-field"
+                               class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl
+                                      focus:border-medical-500 focus:outline-none transition-colors"
+                               required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-calm-700 mb-2">Last Name *</label>
+                        <input type="text" name="last_name" id="last-name-field"
+                               class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl
+                                      focus:border-medical-500 focus:outline-none transition-colors"
+                               required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-calm-700 mb-2">Phone *</label>
+                        <input type="tel" name="phone" id="phone-field"
+                               class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl
+                                      focus:border-medical-500 focus:outline-none transition-colors"
+                               required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-calm-700 mb-2">Date of Birth</label>
+                        <input type="date" name="dob" id="dob-field"
+                               class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl
+                                      focus:border-medical-500 focus:outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-calm-700 mb-2">Email (optional)</label>
+                    <input type="email" name="email" id="email-field"
+                           class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl
+                                  focus:border-medical-500 focus:outline-none transition-colors">
+                </div>
+            </div>
+
+            <button type="button"
+                    hx-post="/dashboard/booking/step/visit-type"
+                    hx-target="#booking-form"
+                    hx-include="[name='first_name'],[name='last_name'],[name='phone'],[name='dob'],[name='email'],[name='patient_id']"
+                    class="mt-8 w-full py-4 bg-gradient-to-r from-medical-600 to-medical-700 text-white
+                           rounded-2xl font-semibold text-lg hover:shadow-lg hover:shadow-medical-600/30
+                           transition-all duration-200">
+                Continue to Visit Type
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function selectPatient(id, firstName, lastName, phone, email, dob) {
+    document.getElementById('patient-id-field').value = id;
+    document.getElementById('first-name-field').value = firstName;
+    document.getElementById('last-name-field').value = lastName;
+    document.getElementById('phone-field').value = phone;
+    document.getElementById('email-field').value = email || '';
+    document.getElementById('dob-field').value = dob || '';
+    document.getElementById('patient-results').innerHTML = '';
+
+    // Show selected indicator
+    const searchInput = document.querySelector('[name="patient_search"]');
+    searchInput.value = `${firstName} ${lastName} - ${phone}`;
+    searchInput.classList.add('border-trust-500', 'bg-trust-50');
+}
+</script>
+{% endblock %}

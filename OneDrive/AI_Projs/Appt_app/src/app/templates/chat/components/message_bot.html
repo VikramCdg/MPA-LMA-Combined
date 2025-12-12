@@ -1,0 +1,19 @@
+<div class="flex items-start space-x-3 animate-slide-in-left">
+    <!-- Bot Avatar -->
+    <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-medical-500 to-medical-600 rounded-2xl flex items-center justify-center shadow-lg shadow-medical-500/30 ring-2 ring-medical-100">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+    </div>
+
+    <!-- Message Bubble -->
+    <div class="flex-1 max-w-[80%]">
+        <div class="bg-gradient-to-br from-calm-50 to-calm-100 rounded-3xl rounded-tl-md px-5 py-4 shadow-sm border border-calm-200/50">
+            <p class="text-calm-800 leading-relaxed">{{ message.content }}</p>
+        </div>
+        <!-- Timestamp (optional) -->
+        {% if message.timestamp %}
+        <p class="text-xs text-calm-400 mt-1.5 ml-3">{{ message.timestamp }}</p>
+        {% endif %}
+    </div>
+</div>

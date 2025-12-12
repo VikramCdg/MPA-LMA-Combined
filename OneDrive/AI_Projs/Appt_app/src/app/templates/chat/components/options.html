@@ -1,0 +1,27 @@
+<div class="space-y-2.5">
+    {% for option in state.options %}
+    <button
+        class="group w-full py-3.5 px-5 bg-white border-2 border-medical-500 text-medical-700
+               rounded-2xl font-medium hover:bg-medical-500 hover:text-white hover:shadow-lg hover:shadow-medical-500/30
+               transition-all duration-200 ease-out
+               focus:outline-none focus:ring-4 focus:ring-medical-500/30
+               active:scale-98 transform"
+        hx-post="/api/chat/message"
+        hx-vals='{"session_id": "{{ session_id }}", "user_input": "{{ option.value }}"}'
+        hx-target="#chat-container"
+        hx-swap="innerHTML"
+        hx-indicator="#typing">
+        <span class="flex items-center justify-between">
+            <span>{{ option.label }}</span>
+            <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+        </span>
+    </button>
+    {% endfor %}
+</div>
+
+<!-- Typing indicator (hidden by default) -->
+<div id="typing" class="htmx-indicator mt-4">
+    {% include "chat/components/typing.html" %}
+</div>

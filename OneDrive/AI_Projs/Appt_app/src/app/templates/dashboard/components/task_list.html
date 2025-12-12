@@ -1,0 +1,42 @@
+{% set today = today %}
+<div class="space-y-4">
+  {% for group_label, group_tasks in [
+      ('Overdue', tasks_overdue),
+      ('Due Today', tasks_today),
+      ('Upcoming', tasks_upcoming),
+      ('Completed', tasks_completed)
+  ] %}
+    {% if group_tasks %}
+    <div class="space-y-2">
+      <div class="flex items-center gap-2 text-sm font-semibold text-calm-600">
+        <span>{{ group_label }} ({{ group_tasks|length }})</span>
+      </div>
+      <div class="space-y-2">
+        {% for task in group_tasks %}
+          {% include "dashboard/components/task_row.html" %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+
+  {% if not tasks_overdue and not tasks_today and not tasks_upcoming and not tasks_completed %}
+  <div class="text-center py-12">
+      <div class="w-16 h-16 bg-calm-100 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+          <svg class="w-8 h-8 text-calm-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+      </div>
+      <h4 class="font-serif text-lg font-semibold text-calm-800 mb-2">No Tasks Found</h4>
+      <p class="text-calm-500 mb-4">All caught up! Create a new task to get started.</p>
+      <button onclick="openNewTaskModal()"
+              class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-medical-600 to-medical-700 text-white
+                     rounded-2xl font-semibold hover:shadow-lg">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          New Task
+      </button>
+  </div>
+  {% endif %}
+</div>

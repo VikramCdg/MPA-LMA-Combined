@@ -1,0 +1,72 @@
+<div class="text-center py-8 px-4 space-y-6">
+    <!-- Success Animation Container -->
+    <div class="flex justify-center">
+        <div class="relative">
+            <!-- Pulsing background rings -->
+            <div class="absolute inset-0 bg-trust-400/20 rounded-full animate-ping"></div>
+            <div class="absolute inset-0 bg-trust-400/10 rounded-full animate-pulse"></div>
+
+            <!-- Success Icon -->
+            <div class="relative w-20 h-20 bg-gradient-to-br from-trust-400 to-trust-600 rounded-full flex items-center justify-center mx-auto shadow-xl shadow-trust-500/30 ring-4 ring-trust-100">
+                <svg class="w-11 h-11 text-white animate-check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Details -->
+    <div class="space-y-3">
+        <h3 class="font-serif text-2xl font-bold text-calm-800">
+            Appointment Confirmed!
+        </h3>
+        <div class="space-y-1.5 text-calm-600">
+            <p class="text-lg font-medium">{{ details.date }} at {{ details.time }}</p>
+            <p class="text-base">with <span class="font-semibold text-medical-700">{{ details.provider_name }}</span></p>
+            {% if details.visit_type %}
+            <p class="text-sm text-calm-500">{{ details.visit_type }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Confirmation Number -->
+        <div class="inline-block bg-calm-100 px-4 py-2 rounded-xl">
+            <p class="text-xs text-calm-500 font-medium">Confirmation Number</p>
+            <p class="text-sm font-mono font-bold text-medical-700">{{ confirmation_number }}</p>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="pt-2 space-y-2.5">
+        <button class="w-full py-3.5 bg-gradient-to-r from-medical-600 to-medical-700 text-white rounded-2xl font-semibold
+                       hover:from-medical-700 hover:to-medical-800 hover:shadow-lg hover:shadow-medical-600/30
+                       transition-all duration-200 ease-out
+                       focus:outline-none focus:ring-4 focus:ring-medical-500/30"
+                onclick="alert('Calendar integration coming soon!')">
+            <span class="flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>Add to Calendar</span>
+            </span>
+        </button>
+
+        <button class="w-full py-3.5 border-2 border-calm-300 text-calm-700 rounded-2xl font-semibold
+                       hover:bg-calm-50 hover:border-calm-400
+                       transition-all duration-200
+                       focus:outline-none focus:ring-4 focus:ring-calm-500/20"
+                onclick="location.reload()">
+            <span class="flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Book Another Appointment</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="pt-4 text-xs text-calm-500 space-y-1">
+        <p>You will receive a confirmation email shortly.</p>
+        <p>Please arrive 15 minutes before your appointment.</p>
+    </div>
+</div>

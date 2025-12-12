@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  appbot:
+    build: .
+    container_name: appbot
+    command: ["python", "run.py"]
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  # postgres:
+  #   image: postgres:16
+  #   container_name: appbot-postgres
+  #   environment:
+  #     POSTGRES_USER: appuser
+  #     POSTGRES_PASSWORD: apppassword
+  #     POSTGRES_DB: appdb
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+  # redis:
+  #   image: redis:7
+  #   container_name: appbot-redis
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
+# volumes:
+#   postgres_data:

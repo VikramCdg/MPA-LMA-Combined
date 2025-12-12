@@ -1,0 +1,97 @@
+{% extends "dashboard/base.html" %}
+
+{% block page_title %}Tasks{% endblock %}
+
+{% block page_content %}
+<div class="space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h3 class="font-serif text-2xl font-bold text-calm-800">Tasks</h3>
+            <p class="text-calm-500 mt-1">Manage follow-ups and to-dos</p>
+        </div>
+        <button onclick="openNewTaskModal()"
+                class="px-6 py-3 bg-gradient-to-r from-medical-600 to-medical-700 text-white
+                       rounded-2xl font-semibold hover:shadow-lg hover:shadow-medical-600/30
+                       transition-all duration-200">
+            <span class="flex items-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>New Task</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="bg-white rounded-2xl shadow-sm border border-calm-100 p-4">
+        <div class="flex flex-wrap items-center gap-2">
+            {% set tabs = [('overdue','Overdue'),('today','Due Today'),('upcoming','Upcoming'),('completed','Completed'),('all','All')] %}
+            {% for value,label in tabs %}
+            <button class="px-4 py-2 rounded-xl border border-calm-100 text-sm font-semibold text-calm-600 hover:text-medical-700 transition-all"
+                    hx-get="/dashboard/tasks/list?tab={{ value }}&practice_id={{ practice_id }}"
+                    hx-target="#tasks-container"
+                    hx-swap="innerHTML">
+                {{ label }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Tasks Container -->
+    <div id="tasks-container"
+         hx-get="/dashboard/tasks/list?tab=overdue&practice_id={{ practice_id }}"
+         hx-trigger="load"
+         hx-swap="innerHTML">
+        <!-- Content loaded here -->
+        <div class="flex items-center justify-center py-12">
+            <div class="flex space-x-2">
+                <div class="w-3 h-3 bg-medical-500 rounded-full animate-bounce-slow"></div>
+                <div class="w-3 h-3 bg-medical-600 rounded-full animate-bounce-slow" style="animation-delay: 150ms;"></div>
+                <div class="w-3 h-3 bg-medical-700 rounded-full animate-bounce-slow" style="animation-delay: 300ms;"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- New Task Modal -->
+<div id="task-modal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="font-serif text-xl font-bold text-calm-800">New Task</h3>
+            <button onclick="closeNewTaskModal()" class="w-8 h-8 border-2 border-calm-300 rounded-lg hover:border-red-500 transition-colors">
+                <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        {% include "dashboard/components/task_form.html" %}
+    </div>
+</div>
+
+<script>
+function openNewTaskModal() {
+    document.getElementById('task-modal').classList.remove('hidden');
+}
+
+function closeNewTaskModal() {
+    document.getElementById('task-modal').classList.add('hidden');
+}
+
+// Close modal when clicking outside
+document.getElementById('task-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeNewTaskModal();
+    }
+});
+
+function toggleCompleteForm(taskId) {
+    const el = document.getElementById(`complete-form-${taskId}`);
+    if (!el) return;
+    el.classList.toggle('hidden');
+}
+</script>
+{% endblock %}

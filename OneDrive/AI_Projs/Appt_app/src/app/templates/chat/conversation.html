@@ -1,0 +1,28 @@
+<!-- Message History -->
+<div id="messages" class="space-y-6">
+    {% for message in messages %}
+        {% if message.role == 'bot' %}
+            {% include "chat/components/message_bot.html" %}
+        {% else %}
+            {% include "chat/components/message_user.html" %}
+        {% endif %}
+    {% endfor %}
+</div>
+
+<!-- Current State Input (Out-of-band swap to input-area) -->
+<div id="current-input" hx-swap-oob="innerHTML:#input-area">
+    {% if state.type == 'choice' %}
+        {% include "chat/components/options.html" %}
+    {% elif state.type == 'input' %}
+        {% include "chat/components/input_form.html" %}
+    {% elif state.type == 'slot_picker' %}
+        {% include "chat/components/slot_picker.html" %}
+    {% elif state.type == 'end' %}
+        {% include "chat/components/confirmation.html" %}
+    {% else %}
+        <!-- Default/waiting state -->
+        <div class="text-center py-2">
+            <span class="text-sm text-calm-400">Ready to continue...</span>
+        </div>
+    {% endif %}
+</div>

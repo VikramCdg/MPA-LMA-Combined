@@ -1,0 +1,273 @@
+/* ============================================
+   360 Receptionist - Chat Interface Styles
+   Custom animations and atmospheric effects
+   ============================================ */
+
+/* Message Slide-in Animations */
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-20px) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(20px) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+.animate-slide-in-left {
+    animation: slide-in-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-in-right {
+    animation: slide-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Checkmark Animation for Confirmation */
+@keyframes check-mark {
+    0% {
+        stroke-dasharray: 0, 100;
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dasharray: 100, 100;
+        stroke-dashoffset: 0;
+    }
+}
+
+.animate-check-mark {
+    stroke-dasharray: 100;
+    animation: check-mark 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+}
+
+/* Bounce Animation for Typing Indicator */
+@keyframes bounce-slow {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 1.4s ease-in-out infinite;
+}
+
+/* Smooth Scrolling for Chat Container */
+#chat-container {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Custom Scrollbar - Webkit browsers */
+#chat-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chat-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #cbd5e1, #94a3b8);
+    border-radius: 3px;
+}
+
+#chat-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #94a3b8, #64748b);
+}
+
+/* Slot Picker Scrollbar */
+.slot-picker-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #bae6fd transparent;
+}
+
+.slot-picker-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.slot-picker-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.slot-picker-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #bae6fd, #7dd3fc);
+    border-radius: 3px;
+}
+
+/* Scroll Shadow Effect for Slot Picker */
+.slot-picker-scroll {
+    position: relative;
+}
+
+.slot-picker-scroll::before,
+.slot-picker-scroll::after {
+    content: '';
+    position: sticky;
+    display: block;
+    height: 20px;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.slot-picker-scroll::before {
+    top: 0;
+    background: linear-gradient(to bottom, white, transparent);
+}
+
+.slot-picker-scroll::after {
+    bottom: 0;
+    background: linear-gradient(to top, white, transparent);
+}
+
+/* HTMX Loading States */
+.htmx-indicator {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.htmx-request .htmx-indicator {
+    display: flex;
+    opacity: 1;
+}
+
+.htmx-request button[type="submit"],
+.htmx-request button.option-button {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* Button Active State */
+.active\:scale-98:active {
+    transform: scale(0.98);
+}
+
+/* Focus Visible for Accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #0ea5e9;
+    outline-offset: 2px;
+}
+
+/* Fade-in for Page Load */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-container-wrapper {
+    animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pulse Animation for Background Blobs */
+@keyframes pulse-slow {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.05);
+    }
+}
+
+/* Glass Morphism Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Text Gradient for Headers */
+.text-gradient {
+    background: linear-gradient(135deg, #0ea5e9, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Shadow Presets */
+.shadow-soft {
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.shadow-medical {
+    box-shadow: 0 8px 30px rgba(14, 165, 233, 0.15);
+}
+
+.shadow-trust {
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.15);
+}
+
+/* Input Focus Glow */
+input:focus,
+textarea:focus {
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+}
+
+/* Smooth Transitions */
+* {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 640px) {
+    #chat-container {
+        height: calc(100vh - 280px);
+        max-height: 500px;
+    }
+
+    .animate-slide-in-left,
+    .animate-slide-in-right {
+        animation-duration: 0.3s;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .htmx-indicator,
+    #input-area,
+    button {
+        display: none !important;
+    }
+
+    #chat-container {
+        height: auto !important;
+        overflow: visible !important;
+    }
+}

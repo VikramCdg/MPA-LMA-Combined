@@ -1,0 +1,67 @@
+<div class="flex items-center justify-between px-6 py-4">
+
+    <!-- Mobile Menu Toggle -->
+    <button onclick="toggleSidebar()"
+            class="lg:hidden w-10 h-10 bg-white rounded-xl flex items-center justify-center
+                   border-2 border-calm-200 hover:border-medical-500 transition-colors">
+        <svg class="w-5 h-5 text-calm-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
+
+    <!-- Page Title -->
+    <div class="flex-1 lg:block hidden">
+        <h2 class="font-serif text-2xl font-bold text-calm-800">
+            {% block page_title %}Dashboard{% endblock %}
+        </h2>
+    </div>
+
+    <!-- Right Side: Search + Notifications + User -->
+    <div class="flex items-center space-x-4">
+
+        <!-- Search (optional) -->
+        <div class="hidden md:block">
+            <div class="relative">
+                <input type="text"
+                       placeholder="Search..."
+                       class="w-64 pl-10 pr-4 py-2 border-2 border-calm-200 rounded-xl
+                              focus:border-medical-500 focus:ring-4 focus:ring-medical-500/20 focus:outline-none
+                              transition-all">
+                <svg class="w-5 h-5 text-calm-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <button class="relative w-10 h-10 bg-white rounded-xl flex items-center justify-center
+                       border-2 border-calm-200 hover:border-medical-500 transition-colors">
+            <svg class="w-5 h-5 text-calm-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <!-- Notification Badge -->
+            <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs
+                         rounded-full flex items-center justify-center font-bold">3</span>
+        </button>
+
+        <!-- User Menu -->
+        <div class="relative">
+            <button class="flex items-center space-x-3 bg-white rounded-xl px-3 py-2
+                           border-2 border-calm-200 hover:border-medical-500 transition-colors">
+                <div class="w-8 h-8 bg-gradient-to-br from-medical-600 to-medical-700 rounded-lg
+                            flex items-center justify-center">
+                    <span class="text-white font-semibold text-sm">AU</span>
+                </div>
+                <div class="hidden md:block text-left">
+                    <p class="text-sm font-semibold text-calm-800">Admin User</p>
+                    <p class="text-xs text-calm-500">Staff</p>
+                </div>
+                <svg class="w-4 h-4 text-calm-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>

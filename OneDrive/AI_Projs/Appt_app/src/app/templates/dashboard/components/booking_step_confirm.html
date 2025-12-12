@@ -1,0 +1,92 @@
+<div id="step-confirm">
+    <h2 class="font-serif text-2xl font-bold text-calm-800 mb-6">Confirm Booking</h2>
+
+    <input type="hidden" name="patient_id" value="{{ patient_id }}">
+    <input type="hidden" name="visit_type" value="{{ visit_type_id }}">
+    <input type="hidden" name="reason" value="{{ reason }}">
+    <input type="hidden" name="slot_datetime" value="{{ slot_datetime }}">
+
+    <!-- Confirmation Summary -->
+    <div class="space-y-4 mb-8">
+
+        <!-- Patient Card -->
+        <div class="p-5 bg-gradient-to-br from-white to-calm-50 rounded-2xl border-2 border-calm-100">
+            <div class="flex items-center space-x-3 mb-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-medical-600 to-medical-700 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-calm-700">Patient</h3>
+            </div>
+            <p class="font-semibold text-calm-800">{{ patient_name }}</p>
+            <p class="text-sm text-calm-600">{{ patient_phone }}</p>
+            {% if patient_email %}
+            <p class="text-sm text-calm-600">{{ patient_email }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Appointment Card -->
+        <div class="p-5 bg-gradient-to-br from-white to-medical-50 rounded-2xl border-2 border-medical-100">
+            <div class="flex items-center space-x-3 mb-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-medical-600 to-medical-700 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-calm-700">Appointment</h3>
+            </div>
+            <p class="font-semibold text-calm-800">{{ visit_type_name }}</p>
+            <p class="text-sm text-calm-600">{{ formatted_datetime }}</p>
+            <p class="text-sm text-calm-600">with {{ provider_name }}</p>
+            <p class="text-xs text-calm-500 mt-2">{{ visit_type_duration }} minutes</p>
+        </div>
+
+        <!-- Reason Card (if provided) -->
+        {% if reason %}
+        <div class="p-5 bg-gradient-to-br from-white to-trust-50 rounded-2xl border-2 border-trust-100">
+            <div class="flex items-center space-x-3 mb-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-trust-600 to-trust-700 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-calm-700">Reason for Visit</h3>
+            </div>
+            <p class="text-sm text-calm-700">{{ reason }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="flex space-x-4">
+        <button type="button"
+                hx-get="/dashboard/booking/step/select-time"
+                hx-target="#booking-form"
+                hx-include="[name='patient_id'],[name='visit_type']"
+                class="flex-1 py-4 border-2 border-calm-300 text-calm-700 rounded-2xl font-semibold
+                       hover:border-medical-500 hover:text-medical-700 transition-colors">
+            Back
+        </button>
+        <button type="button"
+                hx-post="/dashboard/booking/complete"
+                hx-target="#booking-form"
+                hx-include="[name='patient_id'],[name='visit_type'],[name='reason'],[name='slot_datetime']"
+                class="flex-1 py-4 bg-gradient-to-r from-trust-600 to-trust-700 text-white
+                       rounded-2xl font-semibold hover:shadow-lg hover:shadow-trust-600/30
+                       transition-all duration-200">
+            <span class="flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>Confirm Booking</span>
+            </span>
+        </button>
+    </div>
+</div>
+
+<script>
+document.getElementById('step-4-indicator').classList.remove('bg-calm-200', 'text-calm-500');
+document.getElementById('step-4-indicator').classList.add('bg-gradient-to-br', 'from-medical-600', 'to-medical-700', 'text-white');
+</script>

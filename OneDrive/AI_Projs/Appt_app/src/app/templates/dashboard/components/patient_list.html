@@ -1,0 +1,106 @@
+<div class="space-y-3">
+    {% for patient in patients %}
+    <div class="bg-white rounded-2xl border border-calm-100 p-6 hover:shadow-lg transition-shadow">
+        <div class="flex items-start justify-between">
+
+            <!-- Patient Info -->
+            <div class="flex items-start space-x-4 flex-1">
+                <!-- Avatar -->
+                <div class="w-14 h-14 bg-gradient-to-br from-medical-600 to-medical-700 rounded-full
+                            flex items-center justify-center flex-shrink-0">
+                    <span class="text-white font-bold text-lg">
+                        {{ patient.first_name[0]|upper }}{{ patient.last_name[0]|upper }}
+                    </span>
+                </div>
+
+                <!-- Details -->
+                <div class="flex-1">
+                    <h4 class="font-serif text-lg font-semibold text-calm-800 mb-1">
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-calm-600 mb-3">
+                        <p class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>{{ patient.phone }}</span>
+                        </p>
+                        {% if patient.email %}
+                        <p class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>{{ patient.email }}</span>
+                        </p>
+                        {% endif %}
+                        {% if patient.date_of_birth %}
+                        <p class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>DOB: {{ patient.date_of_birth.strftime('%m/%d/%Y') }}</span>
+                        </p>
+                        {% endif %}
+                        <p class="flex items-center space-x-2 text-xs text-calm-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Added {{ patient.created_at.strftime('%b %d, %Y') if patient.created_at else 'Recently' }}</span>
+                        </p>
+                    </div>
+
+                    <!-- Insurance Badge -->
+                    {% if patient.insurance_provider %}
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 bg-trust-100 text-trust-700 rounded-xl text-xs font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span>{{ patient.insurance_provider }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col space-y-2 ml-4">
+                <button class="px-4 py-2 bg-gradient-to-r from-medical-600 to-medical-700 text-white
+                               rounded-xl text-sm font-semibold hover:shadow-lg hover:shadow-medical-600/30
+                               transition-all"
+                        hx-get="/dashboard/patients/{{ patient.id }}/detail"
+                        hx-target="#detail-panel"
+                        hx-swap="innerHTML"
+                        onclick="document.getElementById('detail-panel').classList.remove('translate-x-full')">
+                    View Details
+                </button>
+                <a href="/dashboard/booking/new?patient_id={{ patient.id }}"
+                   class="px-4 py-2 border-2 border-medical-500 text-medical-700 rounded-xl text-sm font-semibold
+                          hover:bg-medical-50 transition-colors text-center">
+                    Quick Book
+                </a>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if not patients %}
+    <div class="text-center py-12">
+        <div class="w-16 h-16 bg-calm-100 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+            <svg class="w-8 h-8 text-calm-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+        </div>
+        <h4 class="font-serif text-lg font-semibold text-calm-800 mb-2">No Patients Found</h4>
+        <p class="text-calm-500 mb-4">Try adjusting your search or add a new patient.</p>
+        <a href="/dashboard/booking/new"
+           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-medical-600 to-medical-700 text-white
+                  rounded-2xl font-semibold hover:shadow-lg">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Add Patient
+        </a>
+    </div>
+    {% endif %}
+</div>

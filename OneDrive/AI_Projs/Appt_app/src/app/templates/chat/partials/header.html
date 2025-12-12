@@ -1,0 +1,39 @@
+<div class="relative bg-gradient-to-br from-medical-600 to-medical-700 px-6 py-5">
+    <!-- Decorative pattern overlay -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <circle cx="16" cy="16" r="1" fill="white"/>
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#grid)"/>
+        </svg>
+    </div>
+
+    <!-- Header Content -->
+    <div class="relative flex items-center space-x-4">
+        {% if practice.logo_url %}
+        <img src="{{ practice.logo_url }}"
+             alt="{{ practice.name }}"
+             class="w-12 h-12 rounded-xl object-cover ring-2 ring-white/30">
+        {% else %}
+        <div class="flex-shrink-0 w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center ring-2 ring-white/30">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+        </div>
+        {% endif %}
+
+        <div class="flex-1 min-w-0">
+            <h1 class="font-serif text-xl font-semibold text-white truncate">
+                {{ practice.name|default('360 Receptionist') }}
+            </h1>
+            <p class="text-medical-100 text-sm font-medium">Appointment Booking</p>
+        </div>
+
+        <!-- Status indicator -->
+        <div class="flex items-center space-x-2">
+            <div class="w-2 h-2 bg-trust-400 rounded-full animate-pulse"></div>
+            <span class="text-xs text-medical-100 font-medium">Online</span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,346 @@
+{
+  "version": "1.0",
+  "flow_id": "healthcare_booking",
+  "name": "Healthcare Appointment Booking",
+  "description": "Appointment booking flow for medical practices",
+  "initial_state": "S1_ENTRY",
+  "start_state": "S1_ENTRY",
+  "states": {
+    "S1_ENTRY": {
+      "type": "choice",
+      "message": "Hi! Welcome to Sunshine Family Medicine. Are you an existing patient, a new patient, or do you just have a quick question?",
+      "options": [
+        { "label": "Existing patient", "value": "existing", "icon": "user-check" },
+        { "label": "New patient", "value": "new", "icon": "user-plus" },
+        { "label": "Quick question", "value": "faq", "icon": "question" }
+      ],
+      "next": {
+        "existing": "S2E_CONTACT",
+        "new": "S2N_CONTACT",
+        "faq": "S_FAQ"
+      }
+    },
+    "S2E_CONTACT": {
+      "type": "input",
+      "message": "What’s the best phone number to reach you? (We’ll text confirmation here.)",
+      "fields": [
+        {
+          "name": "phone",
+          "label": "Phone number",
+          "type": "tel",
+          "validation": "phone",
+          "required": true,
+          "placeholder": "(555) 123-4567"
+        }
+      ],
+      "next": "S3E_SAFETY"
+    },
+    "S3E_SAFETY": {
+      "type": "choice",
+      "message": "Before we continue, are you having emergency symptoms like chest pain, trouble breathing, or severe bleeding?",
+      "options": [
+        { "label": "Yes, emergency symptoms", "value": "yes", "icon": "alert" },
+        { "label": "No", "value": "no", "icon": "check" }
+      ],
+      "next": {
+        "yes": "S3A_EMERGENCY_EXIT",
+        "no": "S4E_VERIFY_ID"
+      }
+    },
+    "S3A_EMERGENCY_EXIT": {
+      "type": "end",
+      "message": "This sounds urgent. Please call 911 or go to the nearest emergency room immediately.",
+      "is_terminal": true
+    },
+    "S4E_VERIFY_ID": {
+      "type": "input",
+      "message": "Please confirm your name and date of birth so I can find your chart.",
+      "fields": [
+        { "name": "full_name", "label": "Full name", "type": "text", "validation": "name", "required": true },
+        { "name": "dob", "label": "Date of birth", "type": "date", "validation": "date", "required": true, "placeholder": "YYYY-MM-DD" }
+      ],
+      "next": "S4E_LOOKUP"
+    },
+    "S4E_LOOKUP": {
+      "type": "system",
+      "action": "lookup_patient",
+      "message": "Thanks, checking your record now...",
+      "next": {
+        "found": "S5E_REQUEST_TYPE",
+        "not_found": "S4E_NOT_FOUND",
+        "default": "S4E_NOT_FOUND"
+      }
+    },
+    "S4E_NOT_FOUND": {
+      "type": "handoff",
+      "message": "I couldn’t find your record quickly. I’ll have our team assist you.",
+      "queue": "front_desk",
+      "priority": "normal",
+      "include_transcript": true
+    },
+    "S5E_REQUEST_TYPE": {
+      "type": "choice",
+      "message": "What do you need help with today?",
+      "options": [
+        { "label": "Book an appointment", "value": "appointment", "icon": "calendar" },
+        { "label": "Prescription refill", "value": "refill", "icon": "pill" },
+        { "label": "Billing question", "value": "billing", "icon": "credit-card" },
+        { "label": "Test results", "value": "results", "icon": "lab" },
+        { "label": "Something else", "value": "other", "icon": "chat" }
+      ],
+      "next": {
+        "appointment": "S6E_VISIT_TYPE",
+        "refill": "S_REFILL",
+        "billing": "S_BILLING",
+        "results": "S_RESULTS",
+        "other": "S_OTHER_INPUT"
+      }
+    },
+    "S6E_VISIT_TYPE": {
+      "type": "choice",
+      "message": "What kind of visit do you need?",
+      "options": [
+        { "label": "Annual/wellness visit", "value": "annual" },
+        { "label": "Follow-up", "value": "follow_up" },
+        { "label": "Sick visit", "value": "sick" },
+        { "label": "Chronic care check", "value": "chronic" }
+      ],
+      "next": {
+        "annual": "S7E_SLOT_PICKER",
+        "follow_up": "S7E_SLOT_PICKER",
+        "sick": "S7E_SLOT_PICKER",
+        "chronic": "S7E_SLOT_PICKER"
+      }
+    },
+    "S7E_SLOT_PICKER": {
+      "type": "slot_picker",
+      "message": "Here are upcoming times. Pick what works for you:",
+      "config": {
+        "days_ahead": 14,
+        "slot_duration_field": "visit_type",
+        "show_provider": true,
+        "allow_any_provider": false
+      },
+      "next": "S8E_CONFIRM"
+    },
+    "S8E_CONFIRM": {
+      "type": "end",
+      "message": "Great! I’ve reserved that time. You’ll get a confirmation shortly.",
+      "is_terminal": true
+    },
+    "S_REFILL": {
+      "type": "handoff",
+      "message": "I’ll flag your refill request for our clinical team.",
+      "queue": "clinical",
+      "priority": "normal",
+      "include_transcript": true
+    },
+    "S_BILLING": {
+      "type": "handoff",
+      "message": "I’m sending this to our billing team to follow up with you.",
+      "queue": "billing",
+      "priority": "normal",
+      "include_transcript": true
+    },
+    "S_RESULTS": {
+      "type": "handoff",
+      "message": "I’ll have a team member follow up about your results.",
+      "queue": "clinical",
+      "priority": "normal",
+      "include_transcript": true
+    },
+    "S_OTHER_INPUT": {
+      "type": "input",
+      "message": "Please share a few details so I can pass this along to the right person.",
+      "fields": [
+        { "name": "reason", "label": "What do you need help with?", "type": "text", "validation": "text", "required": true }
+      ],
+      "next": "S_OTHER_HANDOFF"
+    },
+    "S_OTHER_HANDOFF": {
+      "type": "handoff",
+      "message": "Thanks! I’ll route this to our front desk to follow up.",
+      "queue": "front_desk",
+      "priority": "normal",
+      "include_transcript": true
+    },
+    "S2N_CONTACT": {
+      "type": "input",
+      "message": "Welcome! What’s the best phone number to reach you?",
+      "fields": [
+        {
+          "name": "phone",
+          "label": "Phone number",
+          "type": "tel",
+          "validation": "phone",
+          "required": true,
+          "placeholder": "(555) 123-4567"
+        }
+      ],
+      "next": "S3N_SAFETY"
+    },
+    "S3N_SAFETY": {
+      "type": "choice",
+      "message": "Quick safety check: are you having emergency symptoms like chest pain, trouble breathing, or severe bleeding?",
+      "options": [
+        { "label": "Yes, emergency symptoms", "value": "yes", "icon": "alert" },
+        { "label": "No", "value": "no", "icon": "check" }
+      ],
+      "next": {
+        "yes": "S3A_EMERGENCY_EXIT",
+        "no": "S4N_INTENT"
+      }
+    },
+    "S4N_INTENT": {
+      "type": "choice",
+      "message": "What brings you in?",
+      "options": [
+        { "label": "Primary care ongoing", "value": "pcp" },
+        { "label": "One-time visit", "value": "one_time" },
+        { "label": "Physical / wellness", "value": "physical" },
+        { "label": "Chronic condition", "value": "chronic" },
+        { "label": "Other", "value": "other" }
+      ],
+      "next": {
+        "pcp": "S5N_REASON",
+        "one_time": "S5N_REASON",
+        "physical": "S5N_REASON",
+        "chronic": "S5N_REASON",
+        "other": "S5N_REASON"
+      }
+    },
+    "S5N_REASON": {
+      "type": "input",
+      "message": "Got it. Could you briefly describe what you need?",
+      "fields": [
+        { "name": "reason_for_visit", "label": "Reason for visit", "type": "text", "validation": "text", "required": true }
+      ],
+      "next": "S6N_INSURANCE"
+    },
+    "S6N_INSURANCE": {
+      "type": "choice",
+      "message": "Will you be using health insurance or would you prefer to self-pay?",
+      "options": [
+        { "label": "Use insurance", "value": "insurance" },
+        { "label": "Self-pay", "value": "self_pay" },
+        { "label": "Not sure yet", "value": "unsure" }
+      ],
+      "next": {
+        "insurance": "S6N_INSURANCE_DETAILS",
+        "self_pay": "S7N_LOCATION",
+        "unsure": "S6N_INSURANCE_DETAILS"
+      }
+    },
+    "S6N_INSURANCE_DETAILS": {
+      "type": "input",
+      "message": "Please share your insurance carrier and plan type if you know it.",
+      "fields": [
+        { "name": "insurance_carrier", "label": "Insurance carrier", "type": "text", "validation": "text", "required": false },
+        { "name": "insurance_plan_type", "label": "Plan type (PPO/HMO/etc.)", "type": "text", "validation": "text", "required": false }
+      ],
+      "next": "S6N_INSURANCE_CHECK"
+    },
+    "S6N_INSURANCE_CHECK": {
+      "type": "system",
+      "action": "check_insurance_fit",
+      "message": "Checking if your insurance is accepted...",
+      "next": {
+        "accepted": "S7N_LOCATION",
+        "not_accepted": "S6N_INSURANCE_FAIL",
+        "unclear": "S6N_INSURANCE_FAIL",
+        "default": "S7N_LOCATION"
+      }
+    },
+    "S6N_INSURANCE_FAIL": {
+      "type": "choice",
+      "message": "It looks like that plan may not be in network. Would you like to continue as self-pay or stop here?",
+      "options": [
+        { "label": "Continue as self-pay", "value": "self_pay" },
+        { "label": "Stop for now", "value": "stop" }
+      ],
+      "next": {
+        "self_pay": "S7N_LOCATION",
+        "stop": "S6N_INSURANCE_FAIL_EXIT"
+      }
+    },
+    "S6N_INSURANCE_FAIL_EXIT": {
+      "type": "end",
+      "message": "No problem. If you’d like to try again later, I’m here to help.",
+      "is_terminal": true
+    },
+    "S7N_LOCATION": {
+      "type": "choice",
+      "message": "Our main clinic is at 123 Health Avenue, Suite 100 in Anytown. Is that convenient for you?",
+      "options": [
+        { "label": "Yes, that works", "value": "yes" },
+        { "label": "No, that won’t work", "value": "no" }
+      ],
+      "next": {
+        "yes": "S8N_BASIC_INFO",
+        "no": "S7N_LOCATION_FAIL"
+      }
+    },
+    "S7N_LOCATION_FAIL": {
+      "type": "end",
+      "message": "Totally understand. If you want, I can connect you with our team to discuss other options.",
+      "is_terminal": true
+    },
+    "S8N_BASIC_INFO": {
+      "type": "input",
+      "message": "Let’s get your basic info to hold the spot.",
+      "fields": [
+        { "name": "first_name", "label": "First name", "type": "text", "validation": "name", "required": true },
+        { "name": "last_name", "label": "Last name", "type": "text", "validation": "name", "required": true },
+        { "name": "date_of_birth", "label": "Date of birth", "type": "date", "validation": "date", "required": true, "placeholder": "YYYY-MM-DD" },
+        { "name": "zip", "label": "ZIP code", "type": "text", "validation": "zip", "required": true },
+        { "name": "email", "label": "Email (optional)", "type": "email", "validation": "email", "required": false }
+      ],
+      "next": "S9N_SLOT_PICKER"
+    },
+    "S9N_SLOT_PICKER": {
+      "type": "slot_picker",
+      "message": "Here are upcoming times. Which works best for you?",
+      "config": {
+        "days_ahead": 14,
+        "slot_duration_field": "visit_type",
+        "show_provider": true,
+        "allow_any_provider": false
+      },
+      "next": "S10N_CONFIRM"
+    },
+    "S10N_CONFIRM": {
+      "type": "end",
+      "message": "All set! Your new patient appointment is reserved. We’ll send confirmation and forms shortly.",
+      "is_terminal": true
+    },
+    "S_FAQ": {
+      "type": "input",
+      "message": "What’s your question? I’ll do my best to answer or route you to the right person.",
+      "fields": [
+        { "name": "faq_question", "label": "Your question", "type": "text", "validation": "text", "required": true }
+      ],
+      "next": "S_FAQ_RESPONSE"
+    },
+    "S_FAQ_RESPONSE": {
+      "type": "system",
+      "action": "check_availability",
+      "message": "Let me check on that for you...",
+      "next": {
+        "available": "S_FAQ_ANSWERED",
+        "default": "S_FAQ_HANDOFF"
+      }
+    },
+    "S_FAQ_ANSWERED": {
+      "type": "end",
+      "message": "Here’s what I found. If you have any other questions, just let me know!",
+      "is_terminal": true
+    },
+    "S_FAQ_HANDOFF": {
+      "type": "handoff",
+      "message": "I’ll have a team member reach out with an answer.",
+      "queue": "front_desk",
+      "priority": "normal",
+      "include_transcript": true
+    }
+  }
+}

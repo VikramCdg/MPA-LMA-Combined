@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{% block page_title %}Dashboard{% endblock %} - 360 Receptionist{% endblock %}
+
+{% block content %}
+<div class="flex h-screen bg-gradient-to-br from-calm-50 via-medical-50 to-trust-50 overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+           class="w-64 bg-white/80 backdrop-blur-xl border-r border-calm-200/50
+                  flex flex-col shadow-xl shadow-calm-900/5
+                  transition-transform duration-300
+                  lg:translate-x-0 -translate-x-full fixed lg:static inset-y-0 left-0 z-40">
+        {% include "dashboard/components/sidebar.html" %}
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div id="sidebar-overlay"
+         class="fixed inset-0 bg-calm-900/50 backdrop-blur-sm z-30 lg:hidden hidden"
+         onclick="toggleSidebar()"></div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+        <!-- Top Header -->
+        <header class="bg-white/60 backdrop-blur-xl border-b border-calm-200/50 shadow-sm">
+            {% include "dashboard/components/header.html" %}
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar">
+            <div class="max-w-7xl mx-auto p-6 space-y-6">
+                {% block page_content %}
+                <div class="text-center py-12">
+                    <p class="text-calm-400">Content goes here</p>
+                </div>
+                {% endblock %}
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Mobile Sidebar Toggle Script -->
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+
+    // Close sidebar on mobile when clicking nav link
+    document.addEventListener('htmx:afterSwap', function() {
+        if (window.innerWidth < 1024) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (!sidebar.classList.contains('-translate-x-full')) {
+                toggleSidebar();
+            }
+        }
+    });
+</script>
+{% endblock %}

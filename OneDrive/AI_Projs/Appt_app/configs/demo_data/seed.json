@@ -1,0 +1,299 @@
+{
+  "practice": {
+    "name": "Sunshine Family Medicine",
+    "address_line1": "123 Health Avenue, Suite 100",
+    "city": "Anytown",
+    "state": "CA",
+    "zip": "90210",
+    "phone": "(555) 123-4567",
+    "email": "info@sunshinefamilymed.com",
+    "timezone": "America/Los_Angeles",
+    "business_mode": "healthcare",
+    "settings": {
+      "otp_enabled": false,
+      "demo_mode": true,
+      "default_appointment_duration": 30,
+      "allow_same_day_booking": true
+    }
+  },
+  "provider": {
+    "first_name": "Sarah",
+    "last_name": "Johnson",
+    "credentials": "MD",
+    "display_name": "Dr. Sarah Johnson",
+    "title": "Family Medicine Physician",
+    "npi": "1234567890",
+    "specialties": ["Family Medicine", "Preventive Care"],
+    "accepts_new_patients": true,
+    "default_slot_duration": 30
+  },
+  "insurance_carriers": [
+    {
+      "name": "Blue Cross Blue Shield",
+      "accepted_plan_types": ["PPO", "HMO"]
+    },
+    {
+      "name": "Aetna",
+      "accepted_plan_types": ["PPO", "HMO", "POS"]
+    },
+    {
+      "name": "United Healthcare",
+      "accepted_plan_types": ["PPO", "HMO"]
+    },
+    {
+      "name": "Cigna",
+      "accepted_plan_types": ["PPO", "HMO"]
+    },
+    {
+      "name": "Medicare",
+      "accepted_plan_types": ["Original", "Advantage"]
+    },
+    {
+      "name": "Medicaid",
+      "accepted_plan_types": ["HMO"]
+    }
+  ],
+  "visit_types": [
+    {
+      "name": "New Patient Physical",
+      "description": "Comprehensive new patient exam",
+      "duration_minutes": 45,
+      "available_for_new_patients": true,
+      "available_for_existing_patients": false
+    },
+    {
+      "name": "Annual Wellness",
+      "description": "Yearly wellness visit",
+      "duration_minutes": 30,
+      "available_for_new_patients": false,
+      "available_for_existing_patients": true
+    },
+    {
+      "name": "Sick Visit",
+      "description": "Acute illness visit",
+      "duration_minutes": 15,
+      "available_for_new_patients": true,
+      "available_for_existing_patients": true
+    },
+    {
+      "name": "Follow-up",
+      "description": "Short follow-up visit",
+      "duration_minutes": 15,
+      "available_for_new_patients": false,
+      "available_for_existing_patients": true
+    },
+    {
+      "name": "Chronic Care Check",
+      "description": "Chronic condition management",
+      "duration_minutes": 20,
+      "available_for_new_patients": false,
+      "available_for_existing_patients": true
+    }
+  ],
+  "patients": [
+    {
+      "first_name": "John",
+      "last_name": "Smith",
+      "date_of_birth": "1985-03-15",
+      "gender": "male",
+      "phone_mobile": "555-0101",
+      "email": "john.smith@email.com",
+      "insurance_carrier": "Blue Cross Blue Shield",
+      "insurance_plan_type": "PPO",
+      "conditions": ["Hypertension"],
+      "contact_preference": "sms"
+    },
+    {
+      "first_name": "Maria",
+      "last_name": "Garcia",
+      "date_of_birth": "1978-07-22",
+      "gender": "female",
+      "phone_mobile": "555-0102",
+      "email": "maria.garcia@email.com",
+      "insurance_carrier": "Aetna",
+      "insurance_plan_type": "HMO",
+      "conditions": ["Type 2 Diabetes"]
+    },
+    {
+      "first_name": "Liam",
+      "last_name": "Johnson",
+      "date_of_birth": "1992-11-05",
+      "gender": "male",
+      "phone_mobile": "555-0103",
+      "email": "liam.johnson@email.com",
+      "insurance_carrier": "Cigna",
+      "insurance_plan_type": "PPO",
+      "conditions": ["Asthma"]
+    },
+    {
+      "first_name": "Ava",
+      "last_name": "Williams",
+      "date_of_birth": "1989-02-18",
+      "gender": "female",
+      "phone_mobile": "555-0104",
+      "email": "ava.williams@email.com",
+      "insurance_carrier": "United Healthcare",
+      "insurance_plan_type": "HMO"
+    },
+    {
+      "first_name": "Noah",
+      "last_name": "Brown",
+      "date_of_birth": "1972-06-30",
+      "gender": "male",
+      "phone_mobile": "555-0105",
+      "email": "noah.brown@email.com",
+      "insurance_carrier": "Medicare",
+      "insurance_plan_type": "Advantage",
+      "conditions": ["COPD"]
+    },
+    {
+      "first_name": "Emma",
+      "last_name": "Davis",
+      "date_of_birth": "1998-09-12",
+      "gender": "female",
+      "phone_mobile": "555-0106",
+      "email": "emma.davis@email.com",
+      "insurance_carrier": "Aetna",
+      "insurance_plan_type": "POS"
+    },
+    {
+      "first_name": "Oliver",
+      "last_name": "Miller",
+      "date_of_birth": "1983-12-03",
+      "gender": "male",
+      "phone_mobile": "555-0107",
+      "email": "oliver.miller@email.com",
+      "insurance_carrier": "Blue Cross Blue Shield",
+      "insurance_plan_type": "PPO",
+      "conditions": ["High Cholesterol"]
+    },
+    {
+      "first_name": "Sophia",
+      "last_name": "Wilson",
+      "date_of_birth": "1991-04-27",
+      "gender": "female",
+      "phone_mobile": "555-0108",
+      "email": "sophia.wilson@email.com",
+      "insurance_carrier": "Cigna",
+      "insurance_plan_type": "HMO"
+    },
+    {
+      "first_name": "Ethan",
+      "last_name": "Martinez",
+      "date_of_birth": "1987-01-09",
+      "gender": "male",
+      "phone_mobile": "555-0109",
+      "email": "ethan.martinez@email.com",
+      "insurance_carrier": "United Healthcare",
+      "insurance_plan_type": "PPO",
+      "conditions": ["Allergies"],
+      "contact_preference": "email"
+    },
+    {
+      "first_name": "Isabella",
+      "last_name": "Anderson",
+      "date_of_birth": "1975-05-19",
+      "gender": "female",
+      "phone_mobile": "555-0110",
+      "email": "isabella.anderson@email.com",
+      "insurance_carrier": "Medicaid",
+      "insurance_plan_type": "HMO",
+      "conditions": ["Chronic Pain"]
+    }
+  ],
+  "leads": [
+    {
+      "first_name": "Caleb",
+      "last_name": "Nguyen",
+      "source": "chat",
+      "source_detail": "widget-landing",
+      "qualification_status": "new",
+      "pipeline_stage": "new",
+      "reason_for_visit": "New patient physical",
+      "urgency": "routine"
+    },
+    {
+      "first_name": "Maya",
+      "last_name": "Lee",
+      "source": "web_form",
+      "source_detail": "campaign-fb",
+      "qualification_status": "contacted",
+      "pipeline_stage": "contact_attempted",
+      "reason_for_visit": "Sore throat",
+      "urgency": "urgent",
+      "next_action": "Call back",
+      "next_action_due": "2025-12-12T18:00:00Z"
+    },
+    {
+      "first_name": "Owen",
+      "last_name": "Perez",
+      "source": "chat",
+      "source_detail": "widget-blog",
+      "qualification_status": "follow_up",
+      "pipeline_stage": "follow_up_needed",
+      "reason_for_visit": "Follow-up visit",
+      "urgency": "routine"
+    },
+    {
+      "first_name": "Chloe",
+      "last_name": "Kim",
+      "source": "voice",
+      "source_detail": "call-center",
+      "qualification_status": "qualified",
+      "pipeline_stage": "qualified",
+      "reason_for_visit": "Chronic care check",
+      "urgency": "routine",
+      "insurance_fit_status": "accepted"
+    },
+    {
+      "first_name": "Logan",
+      "last_name": "Patel",
+      "source": "manual",
+      "source_detail": "front-desk",
+      "qualification_status": "converted",
+      "pipeline_stage": "converted",
+      "reason_for_visit": "Annual wellness",
+      "urgency": "routine"
+    }
+  ],
+  "availability_templates": [
+    { "day_of_week": 1, "start_time": "08:00", "end_time": "17:00" },
+    { "day_of_week": 2, "start_time": "08:00", "end_time": "17:00" },
+    { "day_of_week": 3, "start_time": "08:00", "end_time": "17:00" },
+    { "day_of_week": 4, "start_time": "08:00", "end_time": "17:00" },
+    { "day_of_week": 5, "start_time": "08:00", "end_time": "17:00" },
+    { "day_of_week": 6, "start_time": "09:00", "end_time": "12:00" }
+  ],
+  "faq": [
+    {
+      "question": "What are your office hours?",
+      "answer": "We are open Monday-Friday 8am-5pm and Saturday 9am-12pm. Closed Sunday.",
+      "category": "hours",
+      "display_order": 1
+    },
+    {
+      "question": "Which insurance plans do you accept?",
+      "answer": "We accept most major plans including Blue Cross Blue Shield, Aetna, United Healthcare, Cigna, Medicare, and Medicaid.",
+      "category": "insurance",
+      "display_order": 2
+    },
+    {
+      "question": "How do I become a new patient?",
+      "answer": "You can start via chat, web form, or by calling our front desk. We’ll collect your info and schedule a visit.",
+      "category": "new_patient",
+      "display_order": 3
+    },
+    {
+      "question": "Do you offer telehealth?",
+      "answer": "Yes, telehealth is available for appropriate visit types. Ask when scheduling.",
+      "category": "telehealth",
+      "display_order": 4
+    },
+    {
+      "question": "What is your cancellation policy?",
+      "answer": "Please cancel at least 24 hours before your appointment to avoid fees.",
+      "category": "policy",
+      "display_order": 5
+    }
+  ]
+}

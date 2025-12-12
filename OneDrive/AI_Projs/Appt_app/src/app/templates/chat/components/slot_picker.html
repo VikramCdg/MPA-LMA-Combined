@@ -1,0 +1,41 @@
+<div class="max-h-72 overflow-y-auto space-y-5 pr-2 slot-picker-scroll">
+    {% for day in slots %}
+    <div class="space-y-3">
+        <!-- Date Header -->
+        <div class="sticky top-0 bg-white/95 backdrop-blur-sm py-2 z-10 border-b border-calm-200/50">
+            <h4 class="text-sm font-serif font-semibold text-medical-700">
+                {{ day.date }}
+            </h4>
+        </div>
+
+        <!-- Time Slots Grid -->
+        <div class="grid grid-cols-3 gap-2">
+            {% for slot in day.slots %}
+            <button
+                class="group py-2.5 px-3 text-sm font-medium bg-white border-2 border-calm-200 rounded-xl
+                       hover:border-medical-500 hover:bg-medical-50 hover:text-medical-700 hover:shadow-md
+                       transition-all duration-150 ease-out
+                       focus:outline-none focus:ring-2 focus:ring-medical-500/50
+                       active:scale-95 transform"
+                hx-post="/api/chat/message"
+                hx-vals='{"session_id": "{{ session_id }}", "user_input": "{{ slot.datetime_iso }}"}'
+                hx-target="#chat-container"
+                hx-swap="innerHTML"
+                hx-indicator="#typing">
+                <div class="flex flex-col items-center space-y-0.5">
+                    <span class="font-semibold">{{ slot.time }}</span>
+                    {% if slot.provider %}
+                    <span class="text-xs text-calm-500 group-hover:text-medical-600">{{ slot.provider }}</span>
+                    {% endif %}
+                </div>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Typing indicator (hidden by default) -->
+<div id="typing" class="htmx-indicator mt-4">
+    {% include "chat/components/typing.html" %}
+</div>

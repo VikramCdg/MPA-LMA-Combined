@@ -1,0 +1,62 @@
+<form hx-post="/dashboard/tasks"
+      hx-target="#tasks-container"
+      hx-swap="innerHTML"
+      hx-on="htmx:afterRequest: closeNewTaskModal()"
+      class="space-y-4">
+  <input type="hidden" name="practice_id" value="{{ practice_id }}">
+
+  <div>
+    <label class="block text-sm font-semibold text-calm-700 mb-2">Title *</label>
+    <input type="text" name="title" required
+           placeholder="Follow up with patient"
+           class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+  </div>
+
+  <div>
+    <label class="block text-sm font-semibold text-calm-700 mb-2">Description</label>
+    <textarea name="description" rows="3"
+              placeholder="Add notes for this task"
+              class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors"></textarea>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <div>
+      <label class="block text-sm font-semibold text-calm-700 mb-2">Due Date *</label>
+      <input type="date" name="due_date" required
+             class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+    </div>
+    <div>
+      <label class="block text-sm font-semibold text-calm-700 mb-2">Due Time</label>
+      <input type="time" name="due_time"
+             class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-sm font-semibold text-calm-700 mb-2">Assign To</label>
+    <select name="assigned_to"
+            class="w-full px-4 py-3 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+      <option value="">Unassigned</option>
+      {% for staff in staff_members %}
+      <option value="{{ staff.id }}">{{ staff.first_name }} {{ staff.last_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label class="block text-sm font-semibold text-calm-700 mb-2">Link to</label>
+    <div class="grid grid-cols-3 gap-2">
+      <input type="text" name="lead_id" placeholder="Lead ID"
+             class="px-3 py-2 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+      <input type="text" name="patient_id" placeholder="Patient ID"
+             class="px-3 py-2 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+      <input type="text" name="appointment_id" placeholder="Appt ID"
+             class="px-3 py-2 border-2 border-calm-200 rounded-xl focus:border-medical-500 focus:outline-none transition-colors">
+    </div>
+  </div>
+
+  <button type="submit"
+          class="w-full py-3 bg-gradient-to-r from-medical-600 to-medical-700 text-white rounded-2xl font-semibold hover:shadow-lg hover:shadow-medical-600/30 transition-all">
+    Create Task
+  </button>
+</form>

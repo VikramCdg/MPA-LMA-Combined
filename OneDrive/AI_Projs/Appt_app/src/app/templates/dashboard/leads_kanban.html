@@ -1,0 +1,135 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 overflow-x-auto pb-4">
+
+    <!-- New -->
+    <div class="min-w-[280px]">
+        <div class="bg-gradient-to-br from-medical-600 to-medical-700 text-white px-4 py-3 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <h4 class="font-semibold">New</h4>
+                <span class="bg-white/20 px-2 py-1 rounded-lg text-sm font-semibold">
+                    {{ leads_by_stage.new|length }}
+                </span>
+            </div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-xl rounded-b-2xl border-2 border-calm-100 p-3 min-h-[600px] space-y-3"
+             data-stage="new"
+             ondrop="dropLead(event)"
+             ondragover="allowDrop(event)">
+            {% for lead in leads_by_stage.new %}
+                {% include "dashboard/components/lead_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Contact Attempted -->
+    <div class="min-w-[280px]">
+        <div class="bg-gradient-to-br from-yellow-600 to-yellow-700 text-white px-4 py-3 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <h4 class="font-semibold">Contact Attempted</h4>
+                <span class="bg-white/20 px-2 py-1 rounded-lg text-sm font-semibold">
+                    {{ leads_by_stage.contact_attempted|length }}
+                </span>
+            </div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-xl rounded-b-2xl border-2 border-calm-100 p-3 min-h-[600px] space-y-3"
+             data-stage="contact_attempted"
+             ondrop="dropLead(event)"
+             ondragover="allowDrop(event)">
+            {% for lead in leads_by_stage.contact_attempted %}
+                {% include "dashboard/components/lead_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Follow-up Needed -->
+    <div class="min-w-[280px]">
+        <div class="bg-gradient-to-br from-orange-600 to-orange-700 text-white px-4 py-3 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <h4 class="font-semibold">Follow-up Needed</h4>
+                <span class="bg-white/20 px-2 py-1 rounded-lg text-sm font-semibold">
+                    {{ leads_by_stage.follow_up_needed|length }}
+                </span>
+            </div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-xl rounded-b-2xl border-2 border-calm-100 p-3 min-h-[600px] space-y-3"
+             data-stage="follow_up_needed"
+             ondrop="dropLead(event)"
+             ondragover="allowDrop(event)">
+            {% for lead in leads_by_stage.follow_up_needed %}
+                {% include "dashboard/components/lead_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Qualified -->
+    <div class="min-w-[280px]">
+        <div class="bg-gradient-to-br from-trust-600 to-trust-700 text-white px-4 py-3 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <h4 class="font-semibold">Qualified</h4>
+                <span class="bg-white/20 px-2 py-1 rounded-lg text-sm font-semibold">
+                    {{ leads_by_stage.qualified|length }}
+                </span>
+            </div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-xl rounded-b-2xl border-2 border-calm-100 p-3 min-h-[600px] space-y-3"
+             data-stage="qualified"
+             ondrop="dropLead(event)"
+             ondragover="allowDrop(event)">
+            {% for lead in leads_by_stage.qualified %}
+                {% include "dashboard/components/lead_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Converted -->
+    <div class="min-w-[280px]">
+        <div class="bg-gradient-to-br from-trust-700 to-trust-800 text-white px-4 py-3 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <h4 class="font-semibold">Converted</h4>
+                <span class="bg-white/20 px-2 py-1 rounded-lg text-sm font-semibold">
+                    {{ leads_by_stage.converted|length }}
+                </span>
+            </div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-xl rounded-b-2xl border-2 border-calm-100 p-3 min-h-[600px] space-y-3"
+             data-stage="converted"
+             ondrop="dropLead(event)"
+             ondragover="allowDrop(event)">
+            {% for lead in leads_by_stage.converted %}
+                {% include "dashboard/components/lead_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<!-- Drag-and-drop JavaScript -->
+<script>
+function allowDrop(ev) {
+    ev.preventDefault();
+}
+
+function dragLead(ev) {
+    ev.dataTransfer.setData("lead_id", ev.target.dataset.leadId);
+    ev.target.style.opacity = '0.5';
+}
+
+function dragEnd(ev) {
+    ev.target.style.opacity = '1';
+}
+
+function dropLead(ev) {
+    ev.preventDefault();
+    const leadId = ev.dataTransfer.getData("lead_id");
+    const dropZone = ev.target.closest('[data-stage]');
+
+    if (!dropZone) return;
+
+    const newStage = dropZone.dataset.stage;
+
+    // Use HTMX to update the stage
+    htmx.ajax('POST', `/dashboard/leads/${leadId}/stage/${newStage}`, {
+        target: '#leads-container',
+        swap: 'innerHTML'
+    });
+}
+</script>
